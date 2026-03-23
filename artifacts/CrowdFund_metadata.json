@@ -1,0 +1,253 @@
+{
+	"compiler": {
+		"version": "0.8.30+commit.73712a01"
+	},
+	"language": "Solidity",
+	"output": {
+		"abi": [
+			{
+				"inputs": [],
+				"stateMutability": "nonpayable",
+				"type": "constructor"
+			},
+			{
+				"inputs": [],
+				"name": "CrowdFund__NotEnoughUSD",
+				"type": "error"
+			},
+			{
+				"inputs": [],
+				"name": "CrowdFund__NotOwner",
+				"type": "error"
+			},
+			{
+				"inputs": [],
+				"name": "CrowdFund__WithdrawFailed",
+				"type": "error"
+			},
+			{
+				"anonymous": false,
+				"inputs": [
+					{
+						"indexed": true,
+						"internalType": "address",
+						"name": "funder",
+						"type": "address"
+					},
+					{
+						"indexed": false,
+						"internalType": "uint256",
+						"name": "ethAmount",
+						"type": "uint256"
+					},
+					{
+						"indexed": false,
+						"internalType": "uint256",
+						"name": "usdValue",
+						"type": "uint256"
+					}
+				],
+				"name": "Funded",
+				"type": "event"
+			},
+			{
+				"anonymous": false,
+				"inputs": [
+					{
+						"indexed": false,
+						"internalType": "uint256",
+						"name": "amount",
+						"type": "uint256"
+					}
+				],
+				"name": "Withdrawn",
+				"type": "event"
+			},
+			{
+				"stateMutability": "payable",
+				"type": "fallback"
+			},
+			{
+				"inputs": [],
+				"name": "MINIMUM_USD",
+				"outputs": [
+					{
+						"internalType": "uint256",
+						"name": "",
+						"type": "uint256"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "",
+						"type": "address"
+					}
+				],
+				"name": "amountFunded",
+				"outputs": [
+					{
+						"internalType": "uint256",
+						"name": "",
+						"type": "uint256"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "fund",
+				"outputs": [],
+				"stateMutability": "payable",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "uint256",
+						"name": "",
+						"type": "uint256"
+					}
+				],
+				"name": "funders",
+				"outputs": [
+					{
+						"internalType": "address",
+						"name": "",
+						"type": "address"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "getBalance",
+				"outputs": [
+					{
+						"internalType": "uint256",
+						"name": "",
+						"type": "uint256"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "getEthPrice",
+				"outputs": [
+					{
+						"internalType": "uint256",
+						"name": "",
+						"type": "uint256"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "owner",
+				"outputs": [
+					{
+						"internalType": "address",
+						"name": "",
+						"type": "address"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "withdraw",
+				"outputs": [],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
+				"stateMutability": "payable",
+				"type": "receive"
+			}
+		],
+		"devdoc": {
+			"kind": "dev",
+			"methods": {
+				"getEthPrice()": {
+					"returns": {
+						"_0": "Current ETH price in USD with 18 decimal places"
+					}
+				}
+			},
+			"title": "CrowdFund",
+			"version": 1
+		},
+		"userdoc": {
+			"kind": "user",
+			"methods": {
+				"fund()": {
+					"notice": "Send ETH to fund this campaign.         The ETH you send must be worth at least $5 USD."
+				},
+				"getBalance()": {
+					"notice": "Returns total ETH balance of this contract"
+				},
+				"getEthPrice()": {
+					"notice": "Check the current ETH price in USD (for UI use)"
+				},
+				"withdraw()": {
+					"notice": "Owner can withdraw all collected funds."
+				}
+			},
+			"notice": "A simple crowdfunding contract where people send ETH         and we check if they sent at least $5 worth.",
+			"version": 1
+		}
+	},
+	"settings": {
+		"compilationTarget": {
+			"FundMe/crowd_founder.sol": "CrowdFund"
+		},
+		"evmVersion": "prague",
+		"libraries": {},
+		"metadata": {
+			"bytecodeHash": "ipfs"
+		},
+		"optimizer": {
+			"enabled": false,
+			"runs": 200
+		},
+		"remappings": []
+	},
+	"sources": {
+		"@chainlink/contracts/src/v0.8/shared/interfaces/AggregatorV3Interface.sol": {
+			"keccak256": "0x257a8d28fa83d3d942547c8e129ef465e4b5f3f31171e7be4739a4c98da6b4f0",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://6d39e11b1dc7b9b8ccdabbc9be442ab7cda4a81c748f57e316dcb1bcb4a28bf9",
+				"dweb:/ipfs/QmaG6vz6W6iEUBsbHSBob5mdcitYxWjoygxREHpsJHfWrS"
+			]
+		},
+		"FundMe/crowd_founder.sol": {
+			"keccak256": "0x774e32e9a986713aa3666ea97bdb82d300b61456dbc82aa88477c1ff7b3bb1ec",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://63270f840d885767f23f99f7e719703fb45f74890e8b8e8cf9cba25deedf5e66",
+				"dweb:/ipfs/QmPvdYFnxmqMT2jVKFg2TPtENokCrXFVKggHqD97B4gLtU"
+			]
+		},
+		"FundMe/price_feed.sol": {
+			"keccak256": "0x601436107cbfa51b7b88ed5e533abdacaedcd3b74a55998955a90c3dbdf39613",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://0d0b4fea68f0a5eb45a98f257b2f9beceb9ea3a8484b8080a0d3b397249adfc5",
+				"dweb:/ipfs/Qmb2h7mZhdDhCgZu91xVLvTkcHVoyAyBSAkc1RGHREEGWS"
+			]
+		}
+	},
+	"version": 1
+}
